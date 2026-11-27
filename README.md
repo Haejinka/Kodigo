@@ -204,7 +204,9 @@ Some supporting documents describe an earlier migration milestone. Preserve them
 
 ## Security and GitHub Publication
 
-Before making this repository public, remove the hard-coded Supabase project credential and plaintext test login data from the tracked diagnostic scripts at the repository root and in `kodigo-ui/test-*.mjs`. Rotate any credential that may have been exposed and remove sensitive values from Git history before publishing. These legacy diagnostic scripts are not part of the supported setup or CI workflow.
+The legacy diagnostic scripts that embedded a Supabase project URL, the `anon` key and a plaintext test login (root `test-*.mjs`, `test-supabase.ts`, `query-products.mjs`, `script.js`, and `kodigo-ui/test-*.mjs`) have been removed, and `.gitignore` now blocks scratch scripts of that shape. They were never part of the supported setup, the package scripts or CI.
+
+Earlier commits still contain those files and history has not been rewritten. Treat any credential found there as revoked and do not reuse it. The Supabase `anon` key is public by design (it ships in the browser bundle and is limited by Row Level Security); the test login password is not, and has to be rotated in Supabase. If you fork this project, create your own Supabase project and credentials.
 
 The root `.env` is ignored and currently serves only as a local configuration file. Keep `.env`, `.env.local`, service-role keys, access tokens, private certificates, and real user credentials out of Git. Preserve `.env.example` templates with placeholders.
 

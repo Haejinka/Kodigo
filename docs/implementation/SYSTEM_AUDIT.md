@@ -20,7 +20,7 @@ Audit date: 2026-11-10 (Asia/Manila). Repository HEAD: `ef2d963b681b371a7bbd103d
 | Background work | Browser `online`/focus/visibility replay and 30-second alert polling in `App.tsx`; no maintained server queue worker, pg_cron, pgmq, or Realtime subscription found. |
 | Printing | Browser iframe, PDF, **Windows .NET native ESC/POS agent**, and drawer integration. README's Web Serial-only description is outdated. |
 
-The root `package.json` is not the app manifest. `script.js`, diagnostic `test-*.mjs` files, deliverables and old audit prose are not authoritative runtime paths. Do not run diagnostic scripts containing embedded credentials. Never copy secrets into these documents.
+The root `package.json` is not the app manifest. Deliverables and old audit prose are not authoritative runtime paths. The legacy `script.js` and diagnostic `test-*.mjs` scripts that embedded credentials have since been removed. Never copy secrets into these documents.
 
 ## Schema and migration provenance
 
